@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كنوز النيل | المتحف الرقمي للحضارة المصرية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --sidebar-bg: #071420;
+            --sidebar-surface: #0D2032;
+            --bg-papyrus: #F6F1E6;
+            --surface: #FFFDF9;
+            --lapis: #0C2236;
+            --lapis-mid: #163654;
+            --gold-dark: #9B7329;
+            --gold: #D4A84F;
+            --gold-bright: #F0CE7D;
+            --gold-glow: rgba(212, 168, 79, 0.26);
+            --gold-soft: #F5E8C8;
+            --teal: #1C6E6B;
+            --text: #1E1B18;
+            --muted: #5C5348;
+            --border-subtle: #E5D7B9;
+            --shadow: 0 14px 36px rgba(7, 20, 32, 0.09);
+            --shadow-gold: 0 18px 44px rgba(155, 115, 41, 0.25);
+            --radius: 22px;
+            --sidebar-w: 292px;
+            --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* نمط الذهبي والأسود الفاخر */
+        body.obsidian-gold {
+            --sidebar-bg: #050505;
+            --sidebar-surface: #110F0B;
+            --bg-papyrus: #090909;
+            --surface: #14120E;
+            --lapis: #F2D184;
+            --lapis-mid: #1F1A11;
+            --gold-dark: #C4973E;
+            --gold: #DFB154;
+            --gold-bright: #FCE29C;
+            --gold-glow: rgba(223, 177, 84, 0.28);
+            --gold-soft: rgba(223, 177, 84, 0.14);
+            --teal: #E2B659;
+            --text: #F5EFE2;
+            --muted: #C2B59B;
+            --border-subtle: rgba(223, 177, 84, 0.34);
+            --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            --shadow-gold: 0 18px 46px rgba(223, 177, 84, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-papyrus);
+            color: var(--text);
+            line-height: 1.78;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* شريط زخرفي علوي يبرز الطابع الفرعوني */
+        .pharaonic-top-frieze {
+            height: 6px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--gold-dark) 0px,
+                var(--gold-bright) 14px,
+                var(--lapis-mid) 14px,
+                var(--lapis-mid) 22px,
+                var(--teal) 22px,
+                var(--teal) 30px
+            );
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 400;
+        }
+
+        /* ================= الشريط الجانبي الملكي ================= */
+        .sidebar {
+            width: var(--sidebar-w);
+            background:
+                radial-gradient(circle at top right, rgba(240, 206, 125, 0.16), transparent 48%),
+                linear-gradient(180deg, var(--sidebar-bg) 0%, var(--sidebar-surface) 100%);
+            color: #FFF;
+            position: fixed;
+            top: 6px;
+            right: 0;
+            bottom: 0;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            padding: 24px 20px;
+            border-left: 2px solid var(--gold);
+            box-shadow: -10px 0 32px rgba(0, 0, 0, 0.28);
+            transition: var(--transition);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 18px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(240, 206, 125, 0.28);
+            cursor: pointer;
+        }
+
+        .brand-emblem {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-bright));
+            color: #071420;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            font-weight: 800;
+            box-shadow: 0 6px 20px rgba(212, 168, 79, 0.38);
+            flex-shrink: 0;
+        }
+
+        .brand-text h2 {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            color: var(--gold-bright);
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            font-size: 0.78rem;
+            color: #C7D4E2;
+        }
+
+        /* زر تبديل الألوان إلى الذهبي والأسود */
+        .theme-switch-btn {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(240, 206, 125, 0.14), rgba(155, 115, 41, 0.22));
+            border: 1.5px solid var(--gold);
+            color: var(--gold-bright);
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+            transition: var(--transition);
+        }
+
+        .theme-switch-btn:hover {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-bright));
+            color: #071420;
+            transform: translateY(-1px);
+        }
+
+        .theme-badge {
+            font-size: 0.72rem;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 2px 8px;
+            border-radius: 999px;
+            color: var(--gold-bright);
+        }
+
+        .theme-switch-btn:hover .theme-badge {
+            background: rgba(7, 20, 32, 0.85);
+            color: var(--gold-bright);
+        }
+
+        .nav-label {
+            font-size: 0.76rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin: 8px 10px 6px;
+        }
+
+        .side-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .side-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #E7ECF2;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 600;
+            padding: 11px 15px;
+            border-radius: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: right;
+            transition: var(--transition);
+        }
+
+        .side-btn .glyph {
+            font-size: 1.18rem;
+            width: 24px;
+            text-align: center;
+            color: var(--gold-bright);
+        }
+
+        .side-btn:hover {
+            background: rgba(212, 168, 79, 0.14);
+            border-color: rgba(240, 206, 125, 0.25);
+            color: var(--gold-bright);
+            transform: translateX(-4px);
+        }
+
+        .side-btn.active {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-bright));
+            color: #071420;
+            font-weight: 800;
+            box-shadow: 0 8px 24px rgba(212, 168, 79, 0.35);
+        }
+
+        .side-btn.active .glyph {
+            color: #071420;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid rgba(240, 206, 125, 0.25);
+            font-size: 0.78rem;
+            color: #B4C3D2;
+            text-align: center;
+        }
+
+        .sidebar-footer strong {
+            color: var(--gold-bright);
+        }
+
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 18px;
+            right: 16px;
+            z-index: 300;
+            background: var(--sidebar-bg);
+            color: var(--gold-bright);
+            border: 1.5px solid var(--gold);
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        /* ================= مساحة العرض الرئيسية ================= */
+        .workspace {
+            margin-right: var(--sidebar-w);
+            width: calc(100% - var(--sidebar-w));
+            padding: 58px 72px 98px;
+        }
+
+        .hero-banner {
+            background:
+                radial-gradient(circle at 15% 20%, rgba(240, 206, 125, 0.28), transparent 44%),
+                radial-gradient(circle at 88% 80%, rgba(212, 168, 79, 0.16), transparent 50%),
+                linear-gradient(135deg, #071522 0%, #112C46 58%, #1A3E60 100%);
+            color: #FFF;
+            border-radius: 28px;
+            padding: 62px 58px;
+            margin-bottom: 58px;
+            border: 1.5px solid var(--gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        body.obsidian-gold .hero-banner {
+            background:
+                radial-gradient(circle at 15% 20%, rgba(252, 226, 156, 0.22), transparent 44%),
+                radial-gradient(circle at 88% 80%, rgba(212, 168, 79, 0.14), transparent 50%),
+                linear-gradient(135deg, #060606 0%, #16120B 60%, #241D11 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .hero-pill {
+            display: inline-block;
+            background: rgba(212, 168, 79, 0.18);
+            border: 1px solid var(--gold);
+            color: var(--gold-bright);
+            padding: 5px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .hero-banner h1 {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2.2rem, 3.8vw, 3.25rem);
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .hero-banner h1 span {
+            background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-banner p {
+            color: #E7E0D2;
+            font-size: 1.04rem;
+            max-width: 620px;
+            margin-bottom: 24px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-bright));
+            color: #071420;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 6px 18px rgba(212, 168, 79, 0.28);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(240, 206, 125, 0.42);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold-bright);
+            border: 1.5px solid var(--gold);
+            padding: 11px 24px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 168, 79, 0.16);
+        }
+
+        .hero-stats-panel {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .stat-tile {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(240, 206, 125, 0.34);
+            border-radius: 18px;
+            padding: 20px 18px;
+        }
+
+        .stat-tile strong {
+            display: block;
+            font-family: 'Amiri', serif;
+            font-size: 1.9rem;
+            color: var(--gold-bright);
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .stat-tile span {
+            font-size: 0.85rem;
+            color: #E3E8EE;
+        }
+
+        /* شريط اللمسات الفرعونية الموزع في الموقع */
+        .pharaonic-pillars-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 58px;
+        }
+
+        .pillar-box {
+            background: var(--surface);
+            border: 1.5px solid var(--border-subtle);
+            border-right: 4px solid var(--gold);
+            border-radius: 18px;
+            padding: 22px 24px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .pillar-glyph {
+            font-size: 1.65rem;
+            color: var(--gold-dark);
+            line-height: 1.1;
+            flex-shrink: 0;
+        }
+
+        .pillar-box h4 {
+            color: var(--lapis);
+            font-size: 0.98rem;
+            margin-bottom: 3px;
+        }
+
+        .pillar-box p {
+            color: var(--muted);
+            font-size: 0.84rem;
+            line-height: 1.55;
+        }
+
+        /* شريط العنوان والبحث */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 26px;
+            margin-bottom: 46px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid rgba(212, 168, 79, 0.35);
+            flex-wrap: wrap;
+        }
+
+        .section-title h2 {
+            font-family: 'Amiri', serif;
+            font-size: 2.15rem;
+            color: var(--lapis);
+            line-height: 1.2;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .search-wrap {
+            min-width: 280px;
+            max-width: 390px;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 1.5px solid var(--border-subtle);
+            background: var(--surface);
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.94rem;
+            box-shadow: var(--shadow);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px var(--gold-glow);
+        }
+
+        /* ================= شبكة البطاقات الذهبية ================= */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 42px;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1.5px solid var(--border-subtle);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-gold);
+            border-color: var(--gold);
+        }
+
+        .card-art {
+            height: 205px;
+            background: linear-gradient(135deg, #091826, #183958);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .card-art svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: transform 0.55s ease;
+        }
+
+        .card:hover .card-art svg {
+            transform: scale(1.05);
+        }
+
+        .badge-top {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(7, 20, 32, 0.9);
+            color: var(--gold-bright);
+            border: 1px solid var(--gold);
+            padding: 3px 13px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .code-top {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            color: var(--gold-bright);
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: rgba(7, 20, 32, 0.72);
+            padding: 2px 9px;
+            border-radius: 8px;
+        }
+
+        .card-body {
+            padding: 22px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-body h3 {
+            color: var(--lapis);
+            font-size: 1.32rem;
+            margin-bottom: 4px;
+        }
+
+        .card-era {
+            font-size: 0.85rem;
+            color: var(--gold-dark);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card-body p {
+            color: var(--muted);
+            font-size: 0.94rem;
+            flex-grow: 1;
+            margin-bottom: 18px;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .mat-tag {
+            font-size: 0.8rem;
+            color: var(--teal);
+            font-weight: 700;
+        }
+
+        .open-pill {
+            background: var(--gold-soft);
+            color: var(--lapis);
+            border: 1px solid rgba(155, 115, 41, 0.35);
+            padding: 6px 15px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .card:hover .open-pill {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: #071420;
+        }
+
+        /* ================= صفحة التفاصيل ================= */
+        .detail-view {
+            animation: fadeUp 0.4s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .detail-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .detail-hero-box {
+            background: linear-gradient(135deg, #071522, #15334F);
+            color: #FFF;
+            border-radius: 26px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            border: 1.5px solid var(--gold);
+            margin-bottom: 26px;
+            box-shadow: var(--shadow-gold);
+        }
+
+        body.obsidian-gold .detail-hero-box {
+            background: linear-gradient(135deg, #070707, #1A150D);
+        }
+
+        .detail-art-side {
+            min-height: 290px;
+            background: #071420;
+            border-left: 1px solid rgba(240, 206, 125, 0.25);
+        }
+
+        .detail-art-side svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .detail-info-side {
+            padding: 34px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .detail-info-side h2 {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: var(--gold-bright);
+            margin: 10px 0 12px;
+            line-height: 1.2;
+        }
+
+        .detail-specs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .spec {
+            background: rgba(212, 168, 79, 0.08);
+            border: 1px solid rgba(240, 206, 125, 0.28);
+            border-radius: 14px;
+            padding: 12px 14px;
+        }
+
+        .spec span {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--gold-bright);
+        }
+
+        .spec strong {
+            font-size: 0.94rem;
+            color: #FFF;
+        }
+
+        .detail-content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .panel {
+            background: var(--surface);
+            border-radius: 22px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1.5px solid var(--border-subtle);
+        }
+
+        .panel h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.7rem;
+            color: var(--lapis);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .panel p {
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+            line-height: 1.95;
+        }
+
+        .facts-list {
+            list-style: none;
+        }
+
+        .facts-list li {
+            position: relative;
+            padding-right: 22px;
+            margin-bottom: 14px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .facts-list li::before {
+            content: '✦';
+            position: absolute;
+            right: 0;
+            top: 0;
+            color: var(--gold-dark);
+            font-weight: 800;
+        }
+
+        /* ================= خريطة مصر الفرعونية الملونة والمفصلة ================= */
+        .map-layout {
+            display: grid;
+            grid-template-columns: 1.28fr 0.72fr 1.05fr;
+            gap: 26px;
+            align-items: start;
+        }
+
+        .map-names-sidebar {
+            background: var(--surface);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 22px;
+            padding: 20px 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .map-names-sidebar h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.45rem;
+            color: var(--lapis);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .names-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .name-row-btn {
+            width: 100%;
+            background: var(--bg-papyrus);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-family: 'Cairo', sans-serif;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            text-align: right;
+            transition: var(--transition);
+        }
+
+        .name-row-btn:hover {
+            border-color: var(--gold);
+            background: var(--gold-soft);
+            transform: translateX(-3px);
+        }
+
+        .name-row-btn.active {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-bright));
+            color: #071420;
+            border-color: var(--gold-dark);
+            font-weight: 800;
+        }
+
+        .name-row-main {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .name-row-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .name-row-sub {
+            font-size: 0.75rem;
+            opacity: 0.82;
+        }
+
+        .name-row-pin {
+            font-size: 0.85rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .map-card {
+            background: linear-gradient(180deg, #071928 0%, #0E2942 100%);
+            border: 1.5px solid var(--gold);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: var(--shadow-gold);
+        }
+
+        body.obsidian-gold .map-card {
+            background: linear-gradient(180deg, #070707 0%, #17130C 100%);
+        }
+
+        .map-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(240, 206, 125, 0.25);
+            font-size: 0.8rem;
+            color: #E7E0D2;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-swatch {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .map-svg {
+            width: 100%;
+            height: auto;
+            max-height: 550px;
+            display: block;
+        }
+
+        .map-pin-group {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .map-pin-group:hover circle.pin-ring,
+        .map-pin-group.active circle.pin-ring {
+            r: 15;
+            fill: rgba(252, 226, 156, 0.35);
+        }
+
+        .map-pin-group.active circle.pin-dot {
+            fill: #FFFDF9;
+            stroke: var(--gold-dark);
+            stroke-width: 3;
+        }
+
+        .place-selector-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .place-chip {
+            background: var(--bg-papyrus);
+            color: var(--lapis);
+            border: 1.5px solid var(--border-subtle);
+            padding: 7px 14px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .place-chip:hover,
+        .place-chip.active {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-bright));
+            color: #071420;
+            border-color: var(--gold-dark);
+        }
+
+        .place-info-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .place-info-card h3 {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--lapis);
+            margin: 8px 0 10px;
+            line-height: 1.2;
+        }
+
+        .place-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .place-meta-box {
+            background: var(--bg-papyrus);
+            border: 1px solid var(--border-subtle);
+            border-right: 3px solid var(--gold);
+            border-radius: 12px;
+            padding: 10px 14px;
+        }
+
+        .place-meta-box span {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .place-meta-box strong {
+            font-size: 0.92rem;
+            color: var(--lapis);
+        }
+
+        /* ================= الخط الزمني ================= */
+        .timeline {
+            max-width: 920px;
+            position: relative;
+            padding-right: 34px;
+            border-right: 3px solid var(--gold);
+        }
+
+        .t-item {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 28px 32px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1.5px solid var(--border-subtle);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .t-item:hover {
+            border-color: var(--gold);
+            transform: translateX(-5px);
+        }
+
+        .t-item::before {
+            content: '';
+            position: absolute;
+            right: -43px;
+            top: 28px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid var(--lapis);
+        }
+
+        .t-date {
+            display: inline-block;
+            background: var(--gold-soft);
+            color: var(--gold-dark);
+            border: 1px solid rgba(155, 115, 41, 0.3);
+            padding: 3px 14px;
+            border-radius: 50px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* ================= معجم الهيروغليفية ================= */
+        .hieroglyph-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 30px;
+        }
+
+        .h-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 26px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .h-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .h-symbol {
+            font-size: 3.5rem;
+            color: var(--gold-dark);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .h-card h3 {
+            color: var(--lapis);
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+
+        .h-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* ================= الاختبار التفاعلي ================= */
+        .quiz-box {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 34px;
+            max-width: 780px;
+            box-shadow: var(--shadow-gold);
+            border: 1.5px solid var(--gold);
+        }
+
+        .quiz-progress {
+            font-size: 0.9rem;
+            color: var(--gold-dark);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .quiz-q {
+            font-family: 'Amiri', serif;
+            font-size: 1.78rem;
+            color: var(--lapis);
+            margin-bottom: 22px;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .opt-btn {
+            background: var(--bg-papyrus);
+            border: 1.5px solid var(--border-subtle);
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            text-align: right;
+            transition: var(--transition);
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            border-color: var(--gold);
+            background: var(--gold-soft);
+            transform: translateX(-4px);
+        }
+
+        .opt-btn.correct {
+            background: #D5F3E3;
+            border-color: #1A8750;
+            color: #0B4A2A;
+        }
+
+        .opt-btn.wrong {
+            background: #FCDAD7;
+            border-color: #C0392B;
+            color: #6E1C14;
+        }
+
+        .empty-msg {
+            background: var(--surface);
+            border: 1.5px dashed var(--gold);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        @media (max-width: 980px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .workspace {
+                margin-right: 0;
+                width: 100%;
+                padding: 82px 24px 54px;
+            }
+            .hero-grid, .detail-hero-box, .detail-content-grid, .map-layout, .map-names-sidebar, .pharaonic-pillars-strip {
+                grid-template-columns: 1fr;
+            }
+            .hero-banner {
+                padding: 32px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pharaonic-top-frieze"></div>
+    <button class="mobile-toggle" id="mobileToggleBtn" type="button">☰ القائمة</button>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand" id="brandBtn">
+            <div class="brand-emblem">✦</div>
+            <div class="brand-text">
+                <h2>كنوز النيل</h2>
+                <span>المتحف الرقمي التفاعلي</span>
+            </div>
+        </div>
+
+        <button class="theme-switch-btn" id="themeToggleBtn" type="button">
+            <span id="themeBtnLabel">✦ وضع الذهبي والأسود</span>
+            <span class="theme-badge" id="themeBtnState">تفعيل</span>
+        </button>
+
+        <div class="nav-label">◆ استكشف الحضارة</div>
+        <nav class="side-nav" id="sideNav">
+            <button class="side-btn active" data-view="all" type="button">
+                <span class="glyph">◈</span> الرئيسية والمعرض
+            </button>
+            <button class="side-btn" data-view="statues" type="button">
+                <span class="glyph">❖</span> التماثيل الملكية
+            </button>
+            <button class="side-btn" data-view="monuments" type="button">
+                <span class="glyph">▣</span> الأهرامات والمعابد
+            </button>
+            <button class="side-btn" data-view="map" type="button">
+                <span class="glyph">▤</span> خريطة مصر الفرعونية
+            </button>
+            <div class="nav-label">◆ موسوعة تفاعلية</div>
+            <button class="side-btn" data-view="history" type="button">
+                <span class="glyph">▥</span> الخط الزمني للتاريخ
+            </button>
+            <button class="side-btn" data-view="hieroglyphs" type="button">
+                <span class="glyph">▦</span> معجم الهيروغليفية
+            </button>
+            <button class="side-btn" data-view="quiz" type="button">
+                <span class="glyph">✦</span> اختبر معلوماتك
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            واجهة متكاملة تعمل بدون إنترنت
+        </div>
+    </aside>
+
+    <main class="workspace">
+        <section class="hero-banner" id="heroBanner">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-pill">𓋹 بوابة الآثار والتاريخ العريق • عمارة وتاريخ</div>
+                    <h1>مصر… حيث بنت <span>العمارة</span> حضارة الإنسان</h1>
+                    <p>تجربة رقمية متكاملة تأخذك بين روائع التماثيل الملكية، وإعجاز المعابد والأهرامات، وخريطة مصر الفرعونية، وأسرار الكتابة الهيروغليفية في تصميم فخم ومريح للعين.</p>
+                    <div class="hero-actions">
+                        <button class="btn-gold" id="heroStatuesBtn" type="button">استكشف التماثيل</button>
+                        <button class="btn-outline" id="heroMapBtn" type="button">خريطة مصر الفرعونية</button>
+                        <button class="btn-outline" id="heroQuizBtn" type="button">ابدأ الاختبار السريع</button>
+                    </div>
+                </div>
+                <div class="hero-stats-panel">
+                    <div class="stat-tile">
+                        <strong>+5000</strong>
+                        <span>عام من الحضارة الممتدة</span>
+                    </div>
+                    <div class="stat-tile">
+                        <strong>30 أسرة</strong>
+                        <span>في مصر القديمة</span>
+                    </div>
+                    <div class="stat-tile">
+                        <strong>7 مواقع</strong>
+                        <span>على خريطة مصر الفرعونية</span>
+                    </div>
+                    <div class="stat-tile">
+                        <strong>100%</strong>
+                        <span>يعمل بسرعة وأوفلاين</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- لمسات فرعونية موزعة في واجهة العرض -->
+        <section class="pharaonic-pillars-strip" id="pillarsStrip">
+            <div class="pillar-box">
+                <span class="pillar-glyph">𓇳</span>
+                <div>
+                    <h4>إيقاع النيل والفصول</h4>
+                    <p>نظّم المصريون القدماء عامهم حول فيضان النيل والإنبات والحصاد بدقة زراعية وفلكية مبهرة.</p>
+                </div>
+            </div>
+            <div class="pillar-box">
+                <span class="pillar-glyph">𓏛</span>
+                <div>
+                    <h4>تدوين المعرفة والبردي</h4>
+                    <p>حفظ الكتبة والمهندسون العلوم والطب والهندسة والأدب على جدران المعابد ولفائف البردي.</p>
+                </div>
+            </div>
+            <div class="pillar-box">
+                <span class="pillar-glyph">𓋹</span>
+                <div>
+                    <h4>رموز في اعتقاد المصريين القدماء</h4>
+                    <p>حملت الرموز والزخارف الفرعونية دلالات عميقة عن النظام والبقاء في اعتقاد المصريين القدماء.</p>
+                </div>
+            </div>
+        </section>
+
+        <div id="mainContent"></div>
+    </main>
+
+    <script>
+        function getArtifactSVG(type) {
+            const templates = {
+                pyramids: `
+                    <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#071522"/><stop offset="100%" stop-color="#1A3E60"/>
+                            </linearGradient>
+                            <linearGradient id="gold1" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#F0CE7D"/><stop offset="100%" stop-color="#9B7329"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="600" height="320" fill="url(#sky1)"/>
+                        <circle cx="470" cy="78" r="42" fill="#F0CE7D" opacity="0.24"/>
+                        <circle cx="470" cy="78" r="24" fill="#F0CE7D"/>
+                        <polygon points="190,260 320,82 450,260" fill="url(#gold1)"/>
+                        <polygon points="320,82 450,260 345,260" fill="#6E4E1B" opacity="0.55"/>
+                        <polygon points="85,260 180,128 275,260" fill="#D4A84F" opacity="0.88"/>
+                        <polygon points="390,260 465,162 540,260" fill="#B68B3A" opacity="0.82"/>
+                        <rect y="258" width="600" height="62" fill="#071420"/>
+                        <line x1="0" y1="258" x2="600" y2="258" stroke="#F0CE7D" stroke-width="2" opacity="0.65"/>
+                    </svg>`,
+                sphinx: `
+                    <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="320" fill="#0A1C2E"/>
+                        <circle cx="130" cy="80" r="34" fill="#F0CE7D" opacity="0.85"/>
+                        <path d="M120 260 L200 130 L280 260 Z" fill="#163654" opacity="0.8"/>
+                        <rect x="190" y="195" width="230" height="65" rx="22" fill="#D4A84F"/>
+                        <rect x="330" y="145" width="82" height="75" rx="18" fill="#F0CE7D"/>
+                        <polygon points="320,150 371,105 422,150 408,195 334,195" fill="#9B7329"/>
+                        <rect x="352" y="140" width="38" height="38" rx="10" fill="#FCE5AD"/>
+                        <rect x="405" y="232" width="70" height="28" rx="10" fill="#B68B3A"/>
+                        <rect y="258" width="600" height="62" fill="#071420"/>
+                    </svg>`,
+                mask: `
+                    <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="320" fill="#081726"/>
+                        <circle cx="300" cy="160" r="118" fill="#F0CE7D" opacity="0.14"/>
+                        <path d="M210 250 L240 90 Q300 45 360 90 L390 250 Z" fill="#D4A84F"/>
+                        <path d="M225 110 L375 110 M220 135 L380 135 M215 160 L385 160" stroke="#0C2236" stroke-width="8"/>
+                        <ellipse cx="300" cy="155" rx="46" ry="60" fill="#F0CE7D"/>
+                        <rect x="292" y="205" width="16" height="40" rx="4" fill="#0C2236"/>
+                        <rect x="296" y="75" width="8" height="22" rx="4" fill="#0C2236"/>
+                        <rect y="258" width="600" height="62" fill="#071420"/>
+                    </svg>`,
+                temple: `
+                    <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="320" fill="#091A2B"/>
+                        <circle cx="300" cy="70" r="46" fill="#F0CE7D" opacity="0.22"/>
+                        <rect x="100" y="95" width="400" height="22" rx="4" fill="#F0CE7D"/>
+                        <rect x="125" y="117" width="32" height="140" fill="#D4A84F"/>
+                        <rect x="200" y="117" width="32" height="140" fill="#B68B3A"/>
+                        <rect x="284" y="117" width="32" height="140" fill="#F0CE7D"/>
+                        <rect x="368" y="117" width="32" height="140" fill="#B68B3A"/>
+                        <rect x="443" y="117" width="32" height="140" fill="#D4A84F"/>
+                        <rect x="85" y="257" width="430" height="14" fill="#9B7329"/>
+                        <rect y="270" width="600" height="50" fill="#071420"/>
+                    </svg>`,
+                bust: `
+                    <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="320" fill="#0A1B2C"/>
+                        <circle cx="300" cy="155" r="108" fill="#F0CE7D" opacity="0.14"/>
+                        <polygon points="245,110 345,55 365,115 265,130" fill="#174168"/>
+                        <rect x="248" y="108" width="108" height="10" fill="#F0CE7D"/>
+                        <ellipse cx="300" cy="155" rx="34" ry="44" fill="#F0CE7D"/>
+                        <rect x="286" y="190" width="28" height="45" fill="#D4A84F"/>
+                        <path d="M235 260 Q300 218 365 260 Z" fill="#1C6E6B"/>
+                        <rect y="258" width="600" height="62" fill="#071420"/>
+                    </svg>`,
+                obelisk: `
+                    <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="320" fill="#081726"/>
+                        <circle cx="300" cy="85" r="48" fill="#F0CE7D" opacity="0.2"/>
+                        <polygon points="300,32 276,82 324,82" fill="#F0CE7D"/>
+                        <polygon points="276,82 324,82 340,255 260,255" fill="#D4A84F"/>
+                        <polygon points="300,32 324,82 340,255 300,255" fill="#8C6726" opacity="0.55"/>
+                        <rect x="235" y="250" width="130" height="22" fill="#163654"/>
+                        <rect y="270" width="600" height="50" fill="#071420"/>
+                    </svg>`
+            };
+            return templates[type] || templates.pyramids;
+        }
+
+        const artifactsData = [
+            {
+                id: 1, code: 'EGY-01', category: 'monuments', art: 'pyramids',
+                badge: 'عجائب الدنيا', title: 'أهرامات الجيزة',
+                era: 'الدولة القديمة (الأسرة الرابعة)', dateBuilt: '2580 – 2510 ق.م',
+                location: 'هضبة الجيزة، مصر', material: 'الحجر الجيري والجرانيت',
+                shortDesc: 'الهرم الأكبر لخوفو وأهرامات خفرع ومنكاورع، أعجوبة الهندسة البشرية القديمة.',
+                article: [
+                    'تتربّع أهرامات الجيزة الثلاثة كشاهد خالد على عبقرية المصري القديم في الهندسة والفلك وإدارة المشاريع الكبرى، ولا يزال الهرم الأكبر للملك خوفو هو العجيبة الوحيدة الباقية من عجائب الدنيا السبع القديمة.',
+                    'استُخدم في بناء الهرم الأكبر نحو 2.3 مليون كتلة حجرية نُقل بعضها من أسوان عبر نهر النيل، وكان مغطى في الأصل بكساء من الحجر الجيري الأبيض المصقول الذي يعكس أشعة الشمس.'
+                ],
+                facts: [
+                    'بلغ الارتفاع الأصلي للهرم الأكبر 146.6 متراً.',
+                    'تتطابق أضلاع الهرم الأكبر مع الجهات الأربع الأصلية بدقة هندسية مدهشة.',
+                    'بُني بسواعد عمال مصريين مهرة عاشوا في مدينة عمال منظمة بالقرب من الهضبة.'
+                ]
+            },
+            {
+                id: 2, code: 'EGY-02', category: 'statues', art: 'sphinx',
+                badge: 'تماثيل ملكية', title: 'تمثال أبو الهول',
+                era: 'الدولة القديمة (الأسرة الرابعة)', dateBuilt: 'حوالي 2500 ق.م',
+                location: 'هضبة الجيزة، مصر', material: 'الحجر الجيري الطبيعي',
+                shortDesc: 'أضخم تمثال منحوت من صخرة واحدة في العالم، يجمع بين جسد الأسد ورأس الإنسان.',
+                article: [
+                    'يمتد تمثال أبو الهول الأكبر بطول 73 متراً وارتفاع 20 متراً، وقد نُحت مباشرة من نتوء صخري طبيعي في هضبة الجيزة ليبدو كحارس للأهرامات في تصور المصريين القدماء.',
+                    'كان جسد الأسد يعبر عن القوة والشجاعة بينما يعكس الرأس البشري الحكمة والسيادة الملكية في رمزيات المصريين القدماء، وتُرجّح الأدلة الأثرية أنه يمثل الملك خفرع.'
+                ],
+                facts: [
+                    'يتجه وجه أبو الهول بدقة نحو الشرق ليستقبل شروق الشمس.',
+                    'خلّد الملك تحتمس الرابع عملية إزالة الرمال عن التمثال في لوحة الحلم.',
+                    'تُظهر آثار الألوان القديمة أنه كان مطلياً بألوان زاهية في الماضي.'
+                ]
+            },
+            {
+                id: 3, code: 'EGY-03', category: 'statues', art: 'mask',
+                badge: 'كنوز ذهبية', title: 'قناع توت عنخ آمون',
+                era: 'الدولة الحديثة (الأسرة الثامنة عشرة)', dateBuilt: 'حوالي 1323 ق.م',
+                location: 'المتحف المصري / المتحف الكبير', material: 'ذهب خالص وأحجار كريمة',
+                shortDesc: 'أشهر قطعة أثرية في التاريخ، مصنوعة من الذهب الخالص واللازورد والأحجار الكريمة.',
+                article: [
+                    'يمثل القناع الجنائزي للملك توت عنخ آمون ذروة فنون الصياغة والمعادن في مصر القديمة، وصُمم ليغطي وجه مومياء الملك ويحميه في رحلته الأبدية في اعتقاد المصريين القدماء.',
+                    'رُصّع القناع باللازورد الأزرق الداكن والفيروز والعقيق الأحمر، واكتشفه هوارد كارتر عام 1922 داخل مقبرة شبه مكتملة بوادي الملوك.'
+                ],
+                facts: [
+                    'يزن القناع نحو 10.2 إلى 11 كيلوجراماً من الذهب الخالص.',
+                    'نُقشت على ظهره تعويذة من كتاب الموتى باللغة الهيروغليفية.',
+                    'استُخدمت درجتان مختلفتان من الذهب لإبراز ملامح الوجه والغطاء الملكي.'
+                ]
+            },
+            {
+                id: 4, code: 'EGY-04', category: 'statues', art: 'bust',
+                badge: 'تحف أثرية', title: 'تمثال الملكة نفرتيتي',
+                era: 'الدولة الحديثة (الأسرة الثامنة عشرة)', dateBuilt: 'حوالي 1345 ق.م',
+                location: 'متحف برلين الجديد', material: 'حجر جيري وجص ملون',
+                shortDesc: 'أيقونة الجمال المصري القديم، يتميز بألوانه المحفوظة وتناسقه الفني المذهل.',
+                article: [
+                    'صنع النحات الملكي تحتمس التمثال النصفي للملكة نفرتيتي في ورشته بتل العمارنة، ويُعد من أشهر الأعمال الفنية في تاريخ العالم.',
+                    'رغم مرور أكثر من ثلاثة آلاف عام، ما زالت ألوانه وتفاصيل التاج الأزرق والعقد الملكي محفوظة بدرجة مذهلة.'
+                ],
+                facts: [
+                    'اسم نفرتيتي يعني «الجميلة قد أتت».',
+                    'اكتُشف التمثال عام 1912 في تل العمارنة.',
+                    'يبلغ ارتفاعه نحو 48 سم ويزن قرابة 20 كجم.'
+                ]
+            },
+            {
+                id: 5, code: 'EGY-05', category: 'monuments', art: 'temple',
+                badge: 'معابد خالدة', title: 'معبد الكرنك',
+                era: 'الدولة الوسطى والحديثة', dateBuilt: '2055 ق.م – 100 م',
+                location: 'الأقصر، مصر', material: 'الحجر الرملي والجرانيت',
+                shortDesc: 'أكبر مجمع ديني في العالم القديم، يشتهر بصالة الأعمدة الكبرى العملاقة.',
+                article: [
+                    'يمثل الكرنك مدينة دينية متكاملة استمر الملوك المصريون في بنائها وتوسعتها لأكثر من ألفي عام متواصلة.',
+                    'تضم صالة الأعمدة الكبرى 134 عموداً حجرياً شاهقاً مزيناً بنقوش هيروغليفية توثق الانتصارات والطقوس التي اعتاد المصريون القدماء إقامتها.'
+                ],
+                facts: [
+                    'يمتد المجمع على مساحة شاسعة تزيد على 247 فداناً.',
+                    'يرتبط بمعبد الأقصر عبر طريق الكباش التاريخي.',
+                    'يضم البحيرة التي استخدمها الكهنة في طقوسهم في اعتقاد المصريين القدماء.'
+                ]
+            },
+            {
+                id: 6, code: 'EGY-06', category: 'monuments', art: 'obelisk',
+                badge: 'إعجاز فلكي', title: 'معبد أبو سمبل',
+                era: 'الدولة الحديثة (الأسرة التاسعة عشرة)', dateBuilt: 'حوالي 1264 ق.م',
+                location: 'أسوان (النوبة)، مصر', material: 'منحوت في الصخر',
+                shortDesc: 'معبد منحوت بالكامل في الصخر يشهد ظاهرة تعامد الشمس مرتين سنوياً.',
+                article: [
+                    'أمر الملك رمسيس الثاني بنحت معبد أبو سمبل بالكامل في قلب الجبل الصخري بأقصى جنوب مصر، وتزين واجهته أربعة تماثيل جالسة ضخمة له.',
+                    'تتسلل أشعة الشمس في 22 فبراير و22 أكتوبر من كل عام إلى قدس الأقداس على عمق 60 متراً لتضيء التماثيل الداخلية بدقة فلكية فائقة.'
+                ],
+                facts: [
+                    'نُقل المعبدان في الستينيات لحمايتهما من مياه بحيرة ناصر.',
+                    'يضم الموقع معبداً مجاوراً مخصصاً للملكة نفرتاري.',
+                    'يُعد من أبرز مواقع التراث العالمي المسجلة في اليونسكو.'
+                ]
+            }
+        ];
+
+        const pharaonicPlaces = [
+            {
+                id: 'tanis',
+                x: 255,
+                y: 84,
+                zone: 'delta',
+                name: 'تانيس (صان الحجر)',
+                ancientName: 'جعنت',
+                region: 'شمال شرق الدلتا',
+                period: 'العصر المتأخر والأسرة الـ 21 والـ 22',
+                summary: 'مدينة أثرية كبرى في الدلتا اتخذها ملوك الأسرتين الحادية والعشرين والثانية والعشرين عاصمة لهم، واشتهرت بمعابدها ومقابرها الملكية الغنية بالكنوز.',
+                highlights: [
+                    'اكتُشفت فيها مقابر ملكية فضية وذهبية تعود لعصر الانتقال الثالث.',
+                    'تضم بقايا معبد آمون الضخم ومجموعات من المسلات والتماثيل المنقولة من عواصم أقدم.',
+                    'تُظهر أهمية إقليم الدلتا كمركز سياسي وتجاري في شمال مصر القديمة.'
+                ]
+            },
+            {
+                id: 'memphis',
+                x: 205,
+                y: 132,
+                zone: 'north',
+                name: 'منف (ممفيس)',
+                ancientName: 'إنب حج (الجدار الأبيض)',
+                region: 'شمال مصر القديمة',
+                period: 'الدولة القديمة والأسرة الأولى',
+                summary: 'أقدم عاصمة موحدة لمصر القديمة التي أسسها الملك مينا بعد توحيد القطرين، وكانت مركزاً إدارياً وثقافياً كبيراً.',
+                highlights: [
+                    'اتخذها ملوك الأسرة الأولى مقراً للحكم لإدارة مصر العليا والسفلى.',
+                    'تضم منطقة ميت رهينة القريبة آثاراً وبقايا لمعابد وتماثيل ملكية.',
+                    'ارتبطت في اعتقاد المصريين القدماء بالمعبود بتاح راعي الحرف والفنون.'
+                ]
+            },
+            {
+                id: 'giza',
+                x: 186,
+                y: 154,
+                zone: 'north',
+                name: 'هضبة الجيزة',
+                ancientName: 'آخت خوفو وما حولها',
+                region: 'عند مدخل الدلتا ووادي النيل',
+                period: 'الدولة القديمة (الأسرة الرابعة)',
+                summary: 'منطقة أثرية خالدة تضم أهرامات الجيزة الثلاثة وتمثال أبو الهول، وتُعد من أشهر معالم الهندسة المعمارية في العالم.',
+                highlights: [
+                    'تضم الهرم الأكبر للملك خوفو وهرمي خفرع ومنكاورع.',
+                    'يحتضن الموقع تمثال أبو الهول المنحوت من صخرة واحدة.',
+                    'تعكس تخطيطاً هندسياً وفلكياً متقدماً جداً لدى المصريين القدماء.'
+                ]
+            },
+            {
+                id: 'amarna',
+                x: 222,
+                y: 238,
+                zone: 'middle',
+                name: 'تل العمارنة',
+                ancientName: 'أخيتاتون (أفق آتون)',
+                region: 'مصر الوسطى (المنيا)',
+                period: 'الدولة الحديثة (الأسرة الثامنة عشرة)',
+                summary: 'المدينة التي أسسها الملك إخناتون لتكون عاصمة جديدة في عهده، واشتهرت بأسلوب فني مميز وطبيعي في النحت والرسم.',
+                highlights: [
+                    'أنجبت ورشها الفنية تحفاً شهيرة مثل تمثال الملكة نفرتيتي.',
+                    'تميز فنها بالمرونة والحيوية وتصوير مشاهد الحياة اليومية والطبيعة.',
+                    'تضم مقابر صخرية وبيوتاً تكشف تفاصيل التخطيط العمراني لتلك الفترة.'
+                ]
+            },
+            {
+                id: 'abydos',
+                x: 244,
+                y: 304,
+                zone: 'south',
+                name: 'أبيدوس',
+                ancientName: 'أبدو',
+                region: 'مصر العليا (سوهاج)',
+                period: 'عصور مبكرة والدولة الحديثة (الأسرة الـ 19)',
+                summary: 'واحدة من أعرق المراكز التاريخية في صعيد مصر، وتشتهر بمعبد الملك سيتي الأول وقائمة الملوك الشهيرة المنقوشة على جدرانه.',
+                highlights: [
+                    'تضم «قائمة أبيدوس» التي تسجل أسماء ملوك مصر المتعاقبين.',
+                    'تتميز معابدها بنقوش بارزة عالية الدقة ومحفوظة جيداً.',
+                    'ارتبطت في اعتقاد المصريين القدماء برحلات الذاكرة والخلود في الصعيد.'
+                ]
+            },
+            {
+                id: 'luxor',
+                x: 262,
+                y: 356,
+                zone: 'south',
+                name: 'طيبة / الأقصر',
+                ancientName: 'واست',
+                region: 'مصر العليا (الجنوب)',
+                period: 'الدولة الوسطى والحديثة',
+                summary: 'عاصمة المجد في الدولة الحديثة وتضم ثلث آثار العالم تقريباً، بين معابد الشرق ومقابر ومعابد الغرب.',
+                highlights: [
+                    'تضم معبد الكرنك ومعبد الأقصر وطريق الكباش.',
+                    'يضم البر الغربي وادي الملوك ومعبد حتشبسوت في الدير البحري.',
+                    'كانت مركزاً رئيسياً للعمارة والنقوش الملكية والاحتفالات الكبرى.'
+                ]
+            },
+            {
+                id: 'aswan',
+                x: 280,
+                y: 454,
+                zone: 'south',
+                name: 'أسوان والنوبة',
+                ancientName: 'سونو / تا سيتي',
+                region: 'أقصى جنوب مصر',
+                period: 'عصور متتابعة من الدولة القديمة للحديثة',
+                summary: 'البوابة الجنوبية لمصر ومصدر الجرانيت الوردي المستخدم في التماثيل والمسلات، وتضم معبد أبو سمبل ومعالم النوبة.',
+                highlights: [
+                    'وفّرت محاجرها أحجار الجرانيت الضخمة التي نُقلت عبر النيل.',
+                    'تضم معبد أبو سمبل الذي يشهد ظاهرة تعامد الشمس مرتين سنوياً.',
+                    'تجمع بين جمال النيل والشلالات والتراث النوبي والمصري العريق.'
+                ]
+            }
+        ];
+
+        const timelineData = [
+            { date: 'حوالي 3100 ق.م', title: 'توحيد القطرين وبداية الأسرة الأولى', desc: 'وحّد الملك مينا (نارمر) مصر العليا والسفلى لتبدأ أول دولة مركزية موحدة في التاريخ.' },
+            { date: '2686 – 2181 ق.م', title: 'الدولة القديمة (بناة الأهرامات)', desc: 'ازدهرت الهندسة والفلك وشُيدت أهرامات الجيزة وأبو الهول.' },
+            { date: '2055 – 1650 ق.م', title: 'الدولة الوسطى (عصر الرخاء والأدب)', desc: 'شهدت نهضة في الأدب والري والتجارة وتنظيم الإدارة.' },
+            { date: '1550 – 1069 ق.م', title: 'الدولة الحديثة (عصر المجد)', desc: 'بلغت الإمبراطورية المصرية أوج قوتها في عهد حتشبسوت وتحتمس الثالث وتوت عنخ آمون ورمسيس الثاني.' },
+            { date: '332 ق.م – 641 م', title: 'العصر البطلمي والروماني', desc: 'أصبحت الإسكندرية منارة للعلم بفضل مكتبتها ومنارتها الشهيرة.' }
+        ];
+
+        const hieroglyphsData = [
+            { sym: '𓋹', name: 'عنخ (Ankh)', meaning: 'رمز الحياة والخلود في اعتقاد المصريين القدماء.' },
+            { sym: '𓂀', name: 'عين حورس (Wedjat)', meaning: 'رمز الحماية والقوة والصحة في اعتقاد المصريين القدماء.' },
+            { sym: '𓇳', name: 'رع (Ra)', meaning: 'رمز للشمس والنور وبداية الحياة عند المصريين القدماء.' },
+            { sym: '𓉴', name: 'مر (Mer)', meaning: 'يمثل الهرم أو الصرح المرتفع في العمارة المصرية.' },
+            { sym: '𓏛', name: 'السجل والكتابة', meaning: 'كان يُستخدم للدلالة على العلم وتدوين التاريخ والمعرفة عند المصريين القدماء.' },
+            { sym: '𓆣', name: 'خبر (Kheper)', meaning: 'الجعران؛ رمز التجدد والبعث في اعتقاد المصريين القدماء.' }
+        ];
+
+        const quizData = [
+            {
+                q: 'أي من أهرامات الجيزة يُعد العجيبة الوحيدة الباقية من عجائب الدنيا السبع القديمة؟',
+                options: ['هرم منكاورع', 'الهرم الأكبر لخوفو', 'هرم زوسر المدرج'],
+                answer: 1
+            },
+            {
+                q: 'ماذا يعني اسم الملكة «نفرتيتي» في اللغة المصرية القديمة؟',
+                options: ['الجميلة قد أتت', 'سيدة النيل', 'ابنة الشمس'],
+                answer: 0
+            },
+            {
+                q: 'في أي منطقة يوجد معبد الكرنك؟',
+                options: ['الجيزة', 'أسوان', 'الأقصر'],
+                answer: 2
+            },
+            {
+                q: 'أي تمثال يجمع بين جسد الأسد ورأس الإنسان في هضبة الجيزة؟',
+                options: ['تمثال رمسيس الثاني', 'تمثال أبو الهول', 'تمثال خفرع'],
+                answer: 1
+            },
+            {
+                q: 'كم عدد الأعمدة الحجرية الشهيرة في صالة الأعمدة الكبرى بمعبد الكرنك؟',
+                options: ['84 عموداً', '110 أعمدة', '134 عموداً'],
+                answer: 2
+            },
+            {
+                q: 'في أي مدينة أقصى جنوب مصر يقع معبد أبو سمبل المنحوت في الصخر؟',
+                options: ['أسوان', 'سوهاج', 'المنيا'],
+                answer: 0
+            },
+            {
+                q: 'ما اسم أقدم عاصمة موحدة لمصر القديمة التي أسسها الملك مينا؟',
+                options: ['تانيس', 'منف (ممفيس)', 'تل العمارنة'],
+                answer: 1
+            },
+            {
+                q: 'ما معنى الرمز الهيروغليفي «عنخ (Ankh)» في اعتقاد المصريين القدماء؟',
+                options: ['رمز الكتابة والتدوين', 'رمز الحياة والخلود في اعتقادهم', 'رمز الصحراء والجبال'],
+                answer: 1
+            },
+            {
+                q: 'من أي حجر شهير استخرج المصريون القدماء الكثير من المسلات والتماثيل الضخمة في جنوب مصر؟',
+                options: ['الجرانيت الوردي في أسوان', 'الحجر الجيري الأبيض فقط', 'البازلت الأسود في الدلتا'],
+                answer: 0
+            },
+            {
+                q: 'في أي فصل من الفصول السنوية يظهر معبد أبو سمبل ظاهرة تعامد الشمس الشهيرة؟',
+                options: ['فبراير وأكتوبر', 'يونيو وديسمبر', 'مايو وسبتمبر'],
+                answer: 0
+            }
+        ];
+
+        let currentView = 'all';
+        let currentSearch = '';
+        let selectedPlaceId = pharaonicPlaces[2].id; // الجيزة كافتتاحية غنية
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizLocked = false;
+        let isObsidianGold = false;
+
+        const mainContent = document.getElementById('mainContent');
+        const heroBanner = document.getElementById('heroBanner');
+        const pillarsStrip = document.getElementById('pillarsStrip');
+        const sidebar = document.getElementById('sidebar');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('open');
+        }
+
+        function toggleGoldBlackTheme() {
+            isObsidianGold = !isObsidianGold;
+            document.body.classList.toggle('obsidian-gold', isObsidianGold);
+
+            const label = document.getElementById('themeBtnLabel');
+            const stateBadge = document.getElementById('themeBtnState');
+
+            if (isObsidianGold) {
+                label.textContent = '✦ الوضع الكلاسيكي (بردي ولازوردي)';
+                stateBadge.textContent = 'ذهبي وأسود';
+            } else {
+                label.textContent = '✦ وضع الذهبي والأسود';
+                stateBadge.textContent = 'تفعيل';
+            }
+        }
+
+        function navigate(view) {
+            currentView = view;
+            currentSearch = '';
+            sidebar.classList.remove('open');
+
+            document.querySelectorAll('.side-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.view === view);
+            });
+
+            const showHomeExtras = (view === 'all');
+            heroBanner.style.display = showHomeExtras ? 'block' : 'none';
+            pillarsStrip.style.display = showHomeExtras ? 'grid' : 'none';
+
+            if (view === 'map') {
+                renderPharaonicMap();
+            } else if (view === 'history') {
+                renderTimeline();
+            } else if (view === 'hieroglyphs') {
+                renderHieroglyphs();
+            } else if (view === 'quiz') {
+                quizIndex = 0;
+                quizScore = 0;
+                quizLocked = false;
+                renderQuiz();
+            } else {
+                renderGallery();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderPharaonicMap() {
+            const activePlace = pharaonicPlaces.find(p => p.id === selectedPlaceId) || pharaonicPlaces[0];
+
+            mainContent.innerHTML = `
+                <div class="toolbar">
+                    <div class="section-title">
+                        <h2>𓇳 خريطة مصر الجغرافية والفرعونية</h2>
+                        <p>خريطة واقعية توضح سواحل البحر المتوسط والبحر الأحمر، سيناء، الدلتا، ومجرى النيل عبر الصعيد</p>
+                    </div>
+                </div>
+
+                <div class="map-layout">
+                    <div class="map-card">
+                        <svg class="map-svg" viewBox="0 0 460 555" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="خريطة مصر الجغرافية والفرعونية">
+                            <defs>
+                                <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#0A3B5B"/>
+                                    <stop offset="100%" stop-color="#197394"/>
+                                </linearGradient>
+                                <linearGradient id="redSeaGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#145F80"/>
+                                    <stop offset="100%" stop-color="#093148"/>
+                                </linearGradient>
+                                <linearGradient id="westDesertGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#CFA45B"/>
+                                    <stop offset="55%" stop-color="#B3853E"/>
+                                    <stop offset="100%" stop-color="#8C6225"/>
+                                </linearGradient>
+                                <linearGradient id="eastDesertGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#C29349"/>
+                                    <stop offset="100%" stop-color="#855C21"/>
+                                </linearGradient>
+                                <linearGradient id="sinaiGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#CCA056"/>
+                                    <stop offset="100%" stop-color="#9A6E2D"/>
+                                </linearGradient>
+                                <linearGradient id="deltaGreenGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#459A62"/>
+                                    <stop offset="100%" stop-color="#276E41"/>
+                                </linearGradient>
+                                <linearGradient id="nileWaterGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#5CE0EE"/>
+                                    <stop offset="100%" stop-color="#1B8FA4"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- مسطحات مائية خلفية وتضاريس طبيعية -->
+                            <rect width="460" height="555" rx="18" fill="#09283E"/>
+                            <path d="M18 18 L442 18 L442 96 Q315 84 205 92 Q95 80 18 88 Z" fill="url(#seaGrad)"/>
+                            <text x="185" y="54" fill="#DDF5FF" font-size="14" font-weight="bold" text-anchor="middle" font-family="Cairo, sans-serif">البحر المتوسط</text>
+
+                            <!-- البحر الأحمر وخليجا السويس والعقبة -->
+                            <path d="M312 146 L338 140 L318 225 L356 355 L416 492 L378 504 L326 365 L296 232 Z" fill="url(#redSeaGrad)"/>
+                            <path d="M338 140 L348 138 L368 202 L358 206 Z" fill="url(#redSeaGrad)"/>
+                            <text x="394" y="345" fill="#C4ECFC" font-size="12" font-weight="bold" text-anchor="middle" transform="rotate(64 394 345)" font-family="Cairo, sans-serif">البحر الأحمر</text>
+
+                            <!-- الصحراء الغربية -->
+                            <path d="M24 86 Q105 78 205 90 L216 144 L234 240 L256 355 L284 512 L24 512 Z" fill="url(#westDesertGrad)" stroke="#E9CE96" stroke-width="1.6"/>
+                            <!-- كثبان وتلال صحراوية خفيفة لزيادة الواقعية -->
+                            <path d="M48 145 Q74 136 98 145 M66 178 Q94 168 122 178 M44 268 Q72 258 100 268 M56 315 Q86 305 116 315" fill="none" stroke="#78521B" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+
+                            <!-- الصحراء الشرقية وسلاسل جبال البحر الأحمر -->
+                            <path d="M205 90 L292 94 L312 146 L296 232 L326 365 L378 504 L284 512 L256 355 L234 240 L216 144 Z" fill="url(#eastDesertGrad)" stroke="#D9BA7B" stroke-width="1.2"/>
+                            <path d="M304 168 L314 152 L324 168 M312 208 L322 190 L332 208 M328 265 L339 246 L350 265 M346 325 L357 306 L368 325" fill="none" stroke="#6E4916" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+
+                            <!-- شبه جزيرة سيناء -->
+                            <path d="M292 94 L394 94 L394 148 L368 202 L348 138 L312 146 Z" fill="url(#sinaiGrad)" stroke="#E9CE96" stroke-width="1.4"/>
+                            <text x="348" y="122" fill="#2A1B08" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="Cairo, sans-serif">سيناء</text>
+
+                            <!-- إقليم الدلتا الأخضر الخصيب -->
+                            <polygon points="154,88 292,94 242,144 198,144" fill="url(#deltaGreenGrad)" stroke="#84DE9F" stroke-width="1.2"/>
+                            <text x="225" y="116" fill="#ECFFF2" font-size="11" font-weight="bold" text-anchor="middle" font-family="Cairo, sans-serif">الدلتا</text>
+
+                            <!-- شريط الوادي الزراعي المحيط بالنيل -->
+                            <path d="M214 144 L226 218 L244 312 L268 405 L284 486" fill="none" stroke="#53A965" stroke-width="16" stroke-linecap="round" opacity="0.78"/>
+
+                            <!-- نهر النيل وفرعاه -->
+                            <path d="M214 144 L162 90 M214 144 L282 94 M214 144 L226 218 L244 312 L268 405 L284 486" fill="none" stroke="url(#nileWaterGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <!-- بحيرة ناصر -->
+                            <path d="M284 486 L278 512 L292 512 Z" fill="#29A8BD"/>
+
+                            <!-- خطوط طول ودوائر عرض -->
+                            <line x1="24" y1="154" x2="416" y2="154" stroke="#FFF4D6" stroke-width="0.7" stroke-dasharray="4 5" opacity="0.3"/>
+                            <line x1="24" y1="238" x2="416" y2="238" stroke="#FFF4D6" stroke-width="0.7" stroke-dasharray="4 5" opacity="0.28"/>
+                            <line x1="24" y1="356" x2="416" y2="356" stroke="#FFF4D6" stroke-width="0.7" stroke-dasharray="4 5" opacity="0.3"/>
+                            <line x1="140" y1="20" x2="140" y2="512" stroke="#FFF4D6" stroke-width="0.7" stroke-dasharray="4 5" opacity="0.2"/>
+                            <line x1="260" y1="20" x2="260" y2="512" stroke="#FFF4D6" stroke-width="0.7" stroke-dasharray="4 5" opacity="0.2"/>
+
+                            <!-- بيوت وتجمعات سكنية واضحة ومفصلة على الدلتا والوادي وسيناء -->
+                            <g>
+                                <!-- تجمعات بيوت في الدلتا -->
+                                <g transform="translate(174, 98)">
+                                    <polygon points="0,4 4,0 8,4" fill="#FCE29C"/>
+                                    <rect x="1" y="4" width="6" height="5" fill="#FFFDF9" stroke="#4A3212" stroke-width="0.7"/>
+                                    <polygon points="8,6 12,2 16,6" fill="#E8BE6A"/>
+                                    <rect x="9" y="6" width="6" height="5" fill="#F6DFB0" stroke="#4A3212" stroke-width="0.7"/>
+                                </g>
+                                <g transform="translate(232, 99)">
+                                    <polygon points="0,4 4,0 8,4" fill="#FCE29C"/>
+                                    <rect x="1" y="4" width="6" height="5" fill="#FFFDF9" stroke="#4A3212" stroke-width="0.7"/>
+                                    <polygon points="8,5 12,1 16,5" fill="#E8BE6A"/>
+                                    <rect x="9" y="5" width="6" height="5" fill="#F6DFB0" stroke="#4A3212" stroke-width="0.7"/>
+                                </g>
+                                <g transform="translate(216, 125)">
+                                    <polygon points="0,4 4,0 8,4" fill="#FCE29C"/>
+                                    <rect x="1" y="4" width="6" height="5" fill="#FFFDF9" stroke="#4A3212" stroke-width="0.7"/>
+                                </g>
+
+                                <!-- قرى وبيوت على ضفاف النيل في مصر الوسطى -->
+                                <g transform="translate(194, 178)">
+                                    <polygon points="0,4 4,0 8,4" fill="#FCE29C"/>
+                                    <rect x="1" y="4" width="6" height="5" fill="#FFFDF9" stroke="#4A3212" stroke-width="0.7"/>
+                                    <polygon points="7,7 10.5,3.5 14,7" fill="#E8BE6A"/>
+                                    <rect x="8" y="7" width="5" height="4.5" fill="#F6DFB0" stroke="#4A3212" stroke-width="0.7"/>
+                                </g>
+                                <g transform="translate(232, 204)">
+                                    <polygon points="0,4 4,0 8,4" fill="#FCE29C"/>
+                                    <rect x="1" y="4" width="6" height="5" fill="#FFFDF9" stroke="#4A3212" stroke-width="0.7"/>
+                                    <polygon points="7,6 10.5,2.5 14,6" fill="#E8BE6A"/>
+                                    <rect x="8" y="6" width="5" height="4.5" fill="#F6DFB0" stroke="#4A3212" stroke-width="0.7"/>
+                                </g>
+
+                                <!-- قرى وبيوت الصعيد على امتداد الوادي -->
+                                <g transform="translate(216, 268)">
+                                    <polygon points="0,4 4,0 8,4" fill="#FCE29C"/>
+                                    <rect x="1" y="4" width="6" height="5" fill="#FFFDF9" stroke="#4A3212" stroke-width="0.7"/>
+                                    <polygon points="8,5 12,1 16,5" fill="#E8BE6A"/>
+                                    <rect x="9" y="5" width="6" height="5" fill="#F6DFB0" stroke="#4A3212" stroke-width="0.7"/>
+                                </g>
+                                <g transform="translate(248, 326)">
+                                    <polygon points="0,4 4,0 8,4" fill="#FCE29C"/>
+                                    <rect x="1" y="4" width="6" height="5" fill="#FFFDF9" stroke="#4A3212" stroke-width="0.7"/>
+                                    <polygon points="8,6 12,2 16,6" fill="#E8BE6A"/>
+                                    <rect x="9" y="6" width="6" height="5" fill="#F6DFB0" stroke="#4A3212" stroke-width="0.7"/>
+                                </g>
+                                <g transform="translate(262, 384)">
+                                    <polygon points="0,4 4,0 8,4" fill="#FCE29C"/>
+                                    <rect x="1" y="4" width="6" height="5" fill="#FFFDF9" stroke="#4A3212" stroke-width="0.7"/>
+                                    <polygon points="8,5 12,1 16,5" fill="#E8BE6A"/>
+                                    <rect x="9" y="5" width="6" height="5" fill="#F6DFB0" stroke="#4A3212" stroke-width="0.7"/>
+                                </g>
+                                <g transform="translate(266, 424)">
+                                    <polygon points="0,4 4,0 8,4" fill="#FCE29C"/>
+                                    <rect x="1" y="4" width="6" height="5" fill="#FFFDF9" stroke="#4A3212" stroke-width="0.7"/>
+                                    <polygon points="8,6 12,2 16,6" fill="#E8BE6A"/>
+                                    <rect x="9" y="6" width="6" height="5" fill="#F6DFB0" stroke="#4A3212" stroke-width="0.7"/>
+                                </g>
+
+                                <!-- بيوت صغيرة في سيناء -->
+                                <g transform="translate(332, 134)">
+                                    <polygon points="0,4 4,0 8,4" fill="#FCE29C"/>
+                                    <rect x="1" y="4" width="6" height="5" fill="#FFFDF9" stroke="#4A3212" stroke-width="0.7"/>
+                                </g>
+                            </g>
+
+                            <!-- تسميات المناطق الجغرافية والصحراوية -->
+                            <text x="88" y="210" fill="#2D1D09" font-size="13" font-weight="bold" text-anchor="middle" font-family="Cairo, sans-serif">الصحراء الغربية</text>
+                            <text x="88" y="228" fill="#4A3112" font-size="10.5" font-weight="bold" text-anchor="middle" font-family="Cairo, sans-serif">مصر الوسطى والشمال</text>
+                            <text x="115" y="388" fill="#2D1D09" font-size="12.5" font-weight="bold" text-anchor="middle" font-family="Cairo, sans-serif">مصر العليا (الصعيد)</text>
+
+                            <!-- وردة البوصلة (الشمال للأعلى) -->
+                            <g transform="translate(64, 464)">
+                                <circle cx="0" cy="0" r="22" fill="rgba(7, 20, 32, 0.78)" stroke="#F0CE7D" stroke-width="1.4"/>
+                                <polygon points="0,-16 4,-3 0,0 -4,-3" fill="#F0CE7D"/>
+                                <polygon points="0,16 4,3 0,0 -4,3" fill="#A8B8C8"/>
+                                <polygon points="16,0 3,4 0,0 3,-4" fill="#A8B8C8"/>
+                                <polygon points="-16,0 -3,4 0,0 -3,-4" fill="#A8B8C8"/>
+                                <text x="0" y="-25" fill="#FCE29C" font-size="11" font-weight="bold" text-anchor="middle" font-family="Cairo, sans-serif">ش</text>
+                            </g>
+
+                            <!-- نقاط المواقع مع بيت صغير بجانب كل نقطة بدون أسماء فوق النقطة -->
+                            ${pharaonicPlaces.map((place, idx) => {
+                                const isSel = place.id === activePlace.id;
+                                return `
+                                    <g class="map-pin-group ${isSel ? 'active' : ''}" data-place="${place.id}">
+                                        <circle class="pin-ring" cx="${place.x}" cy="${place.y}" r="${isSel ? 16 : 11}" fill="rgba(255, 253, 249, 0.34)"/>
+                                        <polygon points="${place.x - 12},${place.y - 4} ${place.x - 8},${place.y - 9} ${place.x - 4},${place.y - 4}" fill="#FCE29C"/>
+                                        <rect x="${place.x - 11}" y="${place.y - 4}" width="8" height="6" fill="#FFFDF9" stroke="#071420" stroke-width="0.8"/>
+                                        <circle class="pin-dot" cx="${place.x}" cy="${place.y}" r="6.5" fill="#FFFDF9" stroke="#071420" stroke-width="2"/>
+                                        <text x="${place.x}" y="${place.y + 3.5}" fill="#071420" font-size="8.5" font-weight="bold" text-anchor="middle" font-family="Cairo, sans-serif">${idx + 1}</text>
+                                    </g>
+                                `;
+                            }).join('')}
+                        </svg>
+
+                        <div class="map-legend">
+                            <span class="legend-item"><span class="legend-swatch" style="background:#3E8E5A;"></span> الدلتا والوادي الأخضر</span>
+                            <span class="legend-item"><span class="legend-swatch" style="background:#38C2D4;"></span> نهر النيل والبحار</span>
+                            <span class="legend-item"><span class="legend-swatch" style="background:#C2954B;"></span> الصحاري وسيناء</span>
+                            <span class="legend-item"><span class="legend-swatch" style="background:#FFFDF9;"></span> بيوت وتجمعات سكنية</span>
+                        </div>
+                    </div>
+
+                    <div class="map-names-sidebar">
+                        <h3>أسماء المواقع</h3>
+                        <div class="names-list">
+                            ${pharaonicPlaces.map((p, idx) => `
+                                <button class="name-row-btn ${p.id === activePlace.id ? 'active' : ''}" data-place="${p.id}" type="button">
+                                    <span class="name-row-main">
+                                        <span class="name-row-title">${idx + 1}. ${p.name}</span>
+                                        <span class="name-row-sub">${p.region}</span>
+                                    </span>
+                                    <span class="name-row-pin">←</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="place-info-card">
+
+                        <span class="hero-pill" style="background:var(--gold-soft); color:var(--gold-dark); border-color:rgba(155,115,41,0.4);">الاسم القديم: ${activePlace.ancientName}</span>
+                        <h3>${activePlace.name}</h3>
+                        <p style="color:var(--muted); margin-bottom:14px;">${activePlace.summary}</p>
+
+                        <div class="place-meta-grid">
+                            <div class="place-meta-box">
+                                <span>الموقع الجغرافي</span>
+                                <strong>${activePlace.region}</strong>
+                            </div>
+                            <div class="place-meta-box">
+                                <span>أبرز العصور المرتبطة</span>
+                                <strong>${activePlace.period}</strong>
+                            </div>
+                        </div>
+
+                        <h4 style="color:var(--lapis); font-size:1.05rem; margin-bottom:10px;">أبرز المعالم والأهمية التاريخية</h4>
+                        <ul class="facts-list">
+                            ${activePlace.highlights.map(h => `<li>${h}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            mainContent.querySelectorAll('[data-place]').forEach(el => {
+                el.addEventListener('click', () => {
+                    selectedPlaceId = el.dataset.place;
+                    renderPharaonicMap();
+                });
+            });
+        }
+
+        function renderGallery() {
+            const titles = {
+                all: ['معرض الكنوز المختارة', 'انقر على أي أثر لفتح صفحته التفصيلية الكاملة'],
+                statues: ['أشهر التماثيل الملكية', 'نماذج خالدة من براعة النحات المصري القديم'],
+                monuments: ['الأهرامات والمعابد الخالدة', 'إعجاز هندسي وفلكي صمد لآلاف السنين']
+            };
+
+            const q = currentSearch.trim().toLowerCase();
+            const list = artifactsData.filter(item => {
+                const matchCat = currentView === 'all' || item.category === currentView;
+                const matchQ = !q ||
+                    item.title.toLowerCase().includes(q) ||
+                    item.era.toLowerCase().includes(q) ||
+                    item.location.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            mainContent.innerHTML = `
+                <div class="toolbar">
+                    <div class="section-title">
+                        <h2>${titles[currentView][0]}</h2>
+                        <p>${titles[currentView][1]}</p>
+                    </div>
+                    <div class="search-wrap">
+                        <input class="search-input" id="gallerySearch" type="search" placeholder="ابحث عن أثر أو مكان..." value="${currentSearch}">
+                    </div>
+                </div>
+                <div class="cards-grid" id="cardsGrid"></div>
+            `;
+
+            const searchEl = document.getElementById('gallerySearch');
+            searchEl.addEventListener('input', (e) => {
+                currentSearch = e.target.value;
+                drawCards(list.filter(item => {
+                    const s = currentSearch.trim().toLowerCase();
+                    return !s || item.title.toLowerCase().includes(s) || item.era.toLowerCase().includes(s) || item.location.toLowerCase().includes(s);
+                }));
+            });
+
+            drawCards(list);
+        }
+
+        function drawCards(items) {
+            const grid = document.getElementById('cardsGrid');
+            if (!items.length) {
+                grid.innerHTML = `<div class="empty-msg" style="grid-column:1/-1;">لا توجد نتائج مطابقة لبحثك.</div>`;
+                return;
+            }
+            grid.innerHTML = items.map(item => `
+                <article class="card" data-id="${item.id}">
+                    <div class="card-art">
+                        ${getArtifactSVG(item.art)}
+                        <span class="badge-top">${item.badge}</span>
+                        <span class="code-top">${item.code}</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>${item.title}</h3>
+                        <div class="card-era">${item.era}</div>
+                        <p>${item.shortDesc}</p>
+                        <div class="card-bottom">
+                            <span class="mat-tag">${item.material}</span>
+                            <span class="open-pill">فتح الملف ←</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            grid.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('click', () => {
+                    openDetail(Number(card.dataset.id));
+                });
+            });
+        }
+
+        function openDetail(id) {
+            const item = artifactsData.find(a => a.id === id);
+            if (!item) return;
+            heroBanner.style.display = 'none';
+            pillarsStrip.style.display = 'none';
+
+            const idx = artifactsData.findIndex(a => a.id === id);
+            const next = artifactsData[(idx + 1) % artifactsData.length];
+
+            mainContent.innerHTML = `
+                <div class="detail-view">
+                    <div class="detail-nav">
+                        <button class="btn-gold" id="backToListBtn" type="button">→ العودة للمعرض</button>
+                        <button class="btn-outline" id="nextArtifactBtn" style="color:var(--lapis); border-color:var(--gold);" type="button">الأثر التالي: ${next.title} ←</button>
+                    </div>
+
+                    <div class="detail-hero-box">
+                        <div class="detail-art-side">${getArtifactSVG(item.art)}</div>
+                        <div class="detail-info-side">
+                            <span class="hero-pill" style="align-self:flex-start;">${item.badge} • ${item.code}</span>
+                            <h2>${item.title}</h2>
+                            <p style="color:#E7E0D2;">${item.shortDesc}</p>
+                            <div class="detail-specs">
+                                <div class="spec"><span>العصر</span><strong>${item.era}</strong></div>
+                                <div class="spec"><span>تاريخ الإنشاء</span><strong>${item.dateBuilt}</strong></div>
+                                <div class="spec"><span>الموقع</span><strong>${item.location}</strong></div>
+                                <div class="spec"><span>المادة</span><strong>${item.material}</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-content-grid">
+                        <article class="panel">
+                            <h3>القصة التاريخية والتفاصيل</h3>
+                            ${item.article.map(p => `<p>${p}</p>`).join('')}
+                        </article>
+                        <aside class="panel">
+                            <h3>حقائق مميزة</h3>
+                            <ul class="facts-list">
+                                ${item.facts.map(f => `<li>${f}</li>`).join('')}
+                            </ul>
+                        </aside>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('backToListBtn').addEventListener('click', () => navigate(currentView));
+            document.getElementById('nextArtifactBtn').addEventListener('click', () => openDetail(next.id));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderTimeline() {
+            mainContent.innerHTML = `
+                <div class="toolbar">
+                    <div class="section-title">
+                        <h2>الخط الزمني لتاريخ مصر</h2>
+                        <p>رحلة عبر أكثر من خمسة آلاف عام من الإنجاز والعمارة</p>
+                    </div>
+                </div>
+                <div class="timeline">
+                    ${timelineData.map(t => `
+                        <div class="t-item">
+                            <span class="t-date">${t.date}</span>
+                            <h3>${t.title}</h3>
+                            <p>${t.desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderHieroglyphs() {
+            mainContent.innerHTML = `
+                <div class="toolbar">
+                    <div class="section-title">
+                        <h2>معجم الرموز الهيروغليفية</h2>
+                        <p>تعرّف على معاني أشهر الرموز ودلالاتها في الكتابة وفي اعتقاد المصريين القدماء</p>
+                    </div>
+                </div>
+                <div class="hieroglyph-grid">
+                    ${hieroglyphsData.map(h => `
+                        <div class="h-card">
+                            <div class="h-symbol">${h.sym}</div>
+                            <h3>${h.name}</h3>
+                            <p>${h.meaning}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderQuiz() {
+            quizLocked = false;
+            if (quizIndex >= quizData.length) {
+                mainContent.innerHTML = `
+                    <div class="quiz-box" style="text-align:center;">
+                        <h2 style="font-family:'Amiri',serif; font-size:2.4rem; color:var(--lapis); margin-bottom:10px;">أحسنت! انتهى الاختبار</h2>
+                        <p style="font-size:1.2rem; margin-bottom:24px;">نتيجتك النهائية: <strong style="color:var(--gold-dark);">${quizScore} من ${quizData.length}</strong></p>
+                        <button class="btn-gold" id="restartQuizBtn" type="button">إعادة الاختبار</button>
+                    </div>
+                `;
+                document.getElementById('restartQuizBtn').addEventListener('click', () => {
+                    quizIndex = 0;
+                    quizScore = 0;
+                    renderQuiz();
+                });
+                return;
+            }
+
+            const q = quizData[quizIndex];
+            mainContent.innerHTML = `
+                <div class="toolbar">
+                    <div class="section-title">
+                        <h2>اختبر معلوماتك عن مصر القديمة</h2>
+                        <p>مسابقة سريعة وممتعة لزوار المتحف الرقمي</p>
+                    </div>
+                </div>
+                <div class="quiz-box">
+                    <div class="quiz-progress">السؤال ${quizIndex + 1} من ${quizData.length}</div>
+                    <div class="quiz-q">${q.q}</div>
+                    <div class="quiz-options" id="quizOptions">
+                        ${q.options.map((opt, idx) => `
+                            <button class="opt-btn" data-idx="${idx}" type="button">${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.querySelectorAll('#quizOptions .opt-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (quizLocked) return;
+                    quizLocked = true;
+                    const selected = Number(btn.dataset.idx);
+                    const allOpts = document.querySelectorAll('#quizOptions .opt-btn');
+                    allOpts.forEach(b => { b.disabled = true; });
+
+                    if (selected === q.answer) {
+                        btn.classList.add('correct');
+                        quizScore += 1;
+                    } else {
+                        btn.classList.add('wrong');
+                        allOpts[q.answer].classList.add('correct');
+                    }
+
+                    setTimeout(() => {
+                        quizIndex += 1;
+                        renderQuiz();
+                    }, 950);
+                });
+            });
+        }
+
+        document.getElementById('mobileToggleBtn').addEventListener('click', toggleSidebar);
+        document.getElementById('themeToggleBtn').addEventListener('click', toggleGoldBlackTheme);
+        document.getElementById('brandBtn').addEventListener('click', () => navigate('all'));
+        document.getElementById('heroStatuesBtn').addEventListener('click', () => navigate('statues'));
+        document.getElementById('heroMapBtn').addEventListener('click', () => navigate('map'));
+        document.getElementById('heroQuizBtn').addEventListener('click', () => navigate('quiz'));
+
+        document.querySelectorAll('#sideNav .side-btn').forEach(btn => {
+            btn.addEventListener('click', () => navigate(btn.dataset.view));
+        });
+
+        navigate('all');
+    </script>
+</body>
+</html>
